@@ -1,6 +1,6 @@
 ---
 name: publish-site-artifact
-description: Publish a static site artifact — a self-contained report or guide page — to the static-site dumpyard. Use when asked to publish, upload, or add a static page artifact.
+description: Publish a static site artifact — a self-contained report, guide, plan or FE/BE artifact page — to the static-site dumpyard. Use when asked to publish, upload, or add a static page artifact.
 ---
 
 # Publish to sites
@@ -13,7 +13,9 @@ Static-site dumpyard by Rohit. Repo `rohitIntelo/rohitIntelo.github.io`, branch 
 2. Write self-contained `index.html` (inline CSS/JS, no build, no frameworks; keep any assets inside your folder) to:
    - report → `research/<slug>/index.html` (serves at `/research/<slug>/`)
    - guide → `learning/<slug>/index.html` (serves at `/learning/<slug>/`)
-3. Never touch `.nojekyll`, `robots.txt`, `llms.txt`, `index.html`, `add-skill.sh`, `skills/`, `research/index.html`, `learning/index.html` (listings regenerate automatically via a GitHub Action). Never commit tokens/secrets.
+   - plan → `plans/<slug>/index.html` (serves at `/plans/<slug>/`)
+   - artifact (any page made during frontend or backend work) → `artifacts/<slug>/index.html` (serves at `/artifacts/<slug>/`)
+3. Never touch `.nojekyll`, `robots.txt`, `llms.txt`, `index.html`, `add-skill.sh`, `skills/`, `research/index.html`, `learning/index.html`, `plans/index.html`, `artifacts/index.html` (listings regenerate automatically via a GitHub Action). Never commit tokens/secrets.
 
 ## Upload (pick the first that applies; never hardcode or commit tokens)
 
@@ -31,7 +33,7 @@ Ref: https://cli.github.com/manual/
 
 Call `create_or_update_file` once per file with owner `rohitIntelo`,
 repo `rohitIntelo.github.io`, branch `main`, path `research/<slug>/index.html`
-(or `learning/...`), your HTML as `content` (raw text, not base64),
+(or `learning/...`, `plans/...`, `artifacts/...`), your HTML as `content` (raw text, not base64),
 message `add <slug>`. Omit `sha` for new files; for updates fetch it
 first via `get_file_contents` (same owner/repo/path, ref `main`).
 Ref: https://github.com/github/github-mcp-server

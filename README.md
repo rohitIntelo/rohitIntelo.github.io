@@ -9,6 +9,7 @@ at <https://rohitintelo.github.io/>.
 - `/research/<report-name>/index.html` — reports.
 - `/learning/<guide-name>/index.html` — guides.
 - `/plans/<plan-name>/index.html` — project plans.
+- `/artifacts/<artifact-name>/index.html` — artifacts from frontend and backend work.
 - `/llms.txt` — instructions for LLMs uploading to this repo. Read it before adding anything.
 
 ## Rules
