@@ -12,6 +12,56 @@ Static-site dumpyard by Rohit. Repo `rohitIntelo/rohitIntelo.github.io`, branch 
    - artifact (any page made during frontend or backend work) → `artifacts/<slug>/index.html` (serves at `/artifacts/<slug>/`)
 3. Never touch `.nojekyll`, `robots.txt`, `llms.txt`, `index.html`, `research/index.html`, `learning/index.html`, `plans/index.html`, `artifacts/index.html` (listings regenerate automatically via a GitHub Action). Never commit tokens/secrets.
 
+## Style for `artifacts/` pages (required)
+
+Every page under `artifacts/` must look like the home page https://rohitintelo.github.io/: black on white, one narrow serif column, `<hr>` between parts, no colors, no web fonts, no frameworks, no shadows or rounded cards. Start from this template, keep the CSS as is, and add only the extra rules at the end of the `<style>` block when the page needs them:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title — sites</title>
+<meta name="description" content="One line about the artifact.">
+<style>
+  html { background: #fff; color: #111; }
+  body { max-width: 38rem; margin: 4rem auto; padding: 0 1.25rem;
+         font: 1rem/1.6 Georgia, 'Times New Roman', serif; }
+  h1 { font-size: 1.5rem; font-weight: normal; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.15rem; font-weight: normal; margin: 2rem 0 0.5rem; }
+  hr { border: 0; border-top: 1px solid #111; margin: 1.5rem 0; }
+  a { color: #111; }
+  .meta { font-style: italic; }
+  ul { padding-left: 1.25rem; }
+  footer { margin-top: 3rem; font-size: 0.875rem; }
+  /* extra rules, only when needed: */
+  code, pre { font: 0.875rem/1.5 ui-monospace, Menlo, monospace; }
+  pre { overflow-x: auto; border-left: 1px solid #111; padding-left: 0.75rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid #111; padding: 0.25rem 0.5rem; text-align: left; }
+  img, svg { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<h1>Page title</h1>
+<p class="meta">FE or BE · YYYY-MM-DD. <a href="/artifacts/">Artifacts</a>.</p>
+
+<hr>
+
+<!-- content -->
+
+<hr>
+
+<footer><p><a href="/">Home</a></p></footer>
+
+</body>
+</html>
+```
+
+Charts and diagrams: inline SVG in black and grays only (#111, #555, #999).
+
 ## Upload (pick the first that applies; never hardcode or commit tokens)
 
 ### 1. gh CLI (shell, authenticated — no clone needed)
