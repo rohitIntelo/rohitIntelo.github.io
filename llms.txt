@@ -47,6 +47,7 @@ Ref: https://docs.github.com/en/rest/repos/contents#create-or-update-file-conten
 
 ## Checklist before you finish
 
+- [ ] An `artifacts/` page uses the home-page style above.
 - [ ] Page renders standalone (open the file directly, no server needed).
 - [ ] You pushed only your page (listings update themselves via Action).
 - [ ] No secrets, tokens, or personal data committed.
