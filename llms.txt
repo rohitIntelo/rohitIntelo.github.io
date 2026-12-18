@@ -22,7 +22,7 @@ Every page under `artifacts/` must look like the home page https://rohitintelo.g
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page title — sites</title>
+<title>Page title</title>
 <meta name="description" content="One line about the artifact.">
 <style>
   html { background: #fff; color: #111; }
