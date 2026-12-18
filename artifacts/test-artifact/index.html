@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test artifact — sites</title>
+<meta name="description" content="A test page that checks the /artifacts/ section and its style.">
+<style>
+  html { background: #fff; color: #111; }
+  body { max-width: 38rem; margin: 4rem auto; padding: 0 1.25rem;
+         font: 1rem/1.6 Georgia, 'Times New Roman', serif; }
+  h1 { font-size: 1.5rem; font-weight: normal; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.15rem; font-weight: normal; margin: 2rem 0 0.5rem; }
+  hr { border: 0; border-top: 1px solid #111; margin: 1.5rem 0; }
+  a { color: #111; }
+  .meta { font-style: italic; }
+  ul { padding-left: 1.25rem; }
+  footer { margin-top: 3rem; font-size: 0.875rem; }
+  /* extra rules, only when needed: */
+  code, pre { font: 0.875rem/1.5 ui-monospace, Menlo, monospace; }
+  pre { overflow-x: auto; border-left: 1px solid #111; padding-left: 0.75rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid #111; padding: 0.25rem 0.5rem; text-align: left; }
+  img, svg { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<h1>Test artifact</h1>
+<p class="meta">FE and BE · 2026-12-18. <a href="/artifacts/">Artifacts</a>.</p>
+
+<hr>
+
+<p>This page is a test. It checks that a new page under <code>/artifacts/</code>
+is published, is listed by the GitHub Action, and uses the home-page style.
+You can delete it.</p>
+
+<h2>What this page checks</h2>
+<ul>
+  <li>The serif column, the italic meta line and the black rules.</li>
+  <li>The extra rules for code, tables and SVG.</li>
+  <li>The automatic listing on <a href="/artifacts/">/artifacts/</a>.</li>
+</ul>
+
+<h2>Code</h2>
+<pre><code>gh api repos/rohitIntelo/rohitIntelo.github.io/contents/artifacts/test-artifact/index.html \
+  -X PUT -f message="add test-artifact" -f branch="main" -f content="$CONTENT"</code></pre>
+
+<h2>Table</h2>
+<table>
+  <tr><th>Step</th><th>Result</th></tr>
+  <tr><td>Upload the page</td><td>Done</td></tr>
+  <tr><td>Action updates the listing</td><td>Done</td></tr>
+  <tr><td>Page uses the home-page style</td><td>Done</td></tr>
+</table>
+
+<h2>Chart</h2>
+<svg viewBox="0 0 300 110" width="300" height="110" role="img" aria-label="Bar chart with three bars of sample values 40, 70 and 55">
+  <line x1="20" y1="95" x2="290" y2="95" stroke="#111"/>
+  <rect x="40" y="55" width="50" height="40" fill="#111"/>
+  <rect x="125" y="25" width="50" height="70" fill="#555"/>
+  <rect x="210" y="40" width="50" height="55" fill="#999"/>
+  <text x="65" y="50" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#111">40</text>
+  <text x="150" y="20" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#111">70</text>
+  <text x="235" y="35" font-family="Georgia, serif" font-size="11" text-anchor="middle" fill="#111">55</text>
+</svg>
+
+<hr>
+
+<footer><p><a href="/">Home</a></p></footer>
+
+</body>
+</html>
